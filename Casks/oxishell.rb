@@ -1,19 +1,16 @@
 # Homebrew cask template: installs the released Oxishell.app into /Applications
 # (the formula only builds the command-line binaries, which macOS does not list
-# as an app). The release workflow fills in 1.0.1, a61829258b8e99744bb87149833a7b27c82bc381b9344bd7b189445a7034d205 and
-# 7918762dfccb8a024d87b4d86f175a71fc1a89eca192cc17da9baecfb7cd4958 and pushes the result to the tap repository
+# as an app). The release workflow fills in 1.1.0 and 0d93f1811a0b26d7a7669338d6b859323301545e0b55dbc7c10348efdedb4b1d and
+# pushes the result to the tap repository
 # (Ajinkyasp99/homebrew-oxishell, as Casks/oxishell.rb).
 # Install: brew install Ajinkyasp99/oxishell/oxishell   (or with --cask)
 # There is deliberately no formula named oxishell in the tap (the CLI-only one
 # is oxishell-cli), so the plain command installs this cask and the app.
 cask "oxishell" do
-  arch arm: "arm64", intel: "x86_64"
+  version "1.1.0"
+  sha256 "0d93f1811a0b26d7a7669338d6b859323301545e0b55dbc7c10348efdedb4b1d"
 
-  version "1.0.1"
-  sha256 arm:   "a61829258b8e99744bb87149833a7b27c82bc381b9344bd7b189445a7034d205",
-         intel: "7918762dfccb8a024d87b4d86f175a71fc1a89eca192cc17da9baecfb7cd4958"
-
-  url "https://github.com/Ajinkyasp99/oxishell/releases/download/v#{version}/oxishell_#{version}_macos_#{arch}.dmg"
+  url "https://github.com/Ajinkyasp99/oxishell/releases/download/v#{version}/oxishell_#{version}_macos_arm64.dmg"
   name "Oxishell"
   desc "Terminal workspace manager for AI coding agents"
   homepage "https://github.com/Ajinkyasp99/oxishell"
@@ -25,6 +22,8 @@ cask "oxishell" do
 
   # Built on macOS 15 against Homebrew libraries that target it (LSMinimumSystemVersion).
   depends_on macos: ">= :sequoia"
+  # Apple silicon only: Homebrew has no Intel macOS bottles for the GTK stack the app bundles.
+  depends_on arch: :arm64
 
   app "Oxishell.app"
   binary "#{appdir}/Oxishell.app/Contents/MacOS/oxi"
