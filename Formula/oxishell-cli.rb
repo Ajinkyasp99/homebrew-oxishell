@@ -1,5 +1,5 @@
 # Homebrew formula template for the command-line build. The release workflow
-# fills in 1.3.0 and 72dc49deb5991996261de839ffa67c45440ae65a2eb1036cde7009738155e5ee and pushes the result to the tap repository
+# fills in 1.5.0 and 5d2533054256de9808743262b8f114b7ee741b897d0f2f59c381d26bc5777feb and pushes the result to the tap repository
 # (Ajinkyasp99/homebrew-oxishell, as Formula/oxishell-cli.rb).
 #
 # It is named oxishell-cli, not oxishell, on purpose: with a formula and a cask
@@ -11,8 +11,8 @@
 class OxishellCli < Formula
   desc "Terminal workspace manager for AI coding agents (command-line build)"
   homepage "https://github.com/Ajinkyasp99/oxishell"
-  url "https://github.com/Ajinkyasp99/oxishell/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "72dc49deb5991996261de839ffa67c45440ae65a2eb1036cde7009738155e5ee"
+  url "https://github.com/Ajinkyasp99/oxishell/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "5d2533054256de9808743262b8f114b7ee741b897d0f2f59c381d26bc5777feb"
   license "GPL-3.0-or-later"
   head "https://github.com/Ajinkyasp99/oxishell.git", branch: "main"
 
