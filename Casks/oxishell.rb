@@ -1,14 +1,14 @@
 # Homebrew cask template: installs the released Oxishell.app into /Applications
 # (the formula only builds the command-line binaries, which macOS does not list
-# as an app). The release workflow fills in 1.5.0 and 4ba423d330a755e78c76775215c28bb52010113d2576cc50a389e44e7542707b and
+# as an app). The release workflow fills in 1.6.0 and 0b45e17e53dc43d9bd45835188c60e2501feb230fa098c408532a1bc37e254f1 and
 # pushes the result to the tap repository
 # (Ajinkyasp99/homebrew-oxishell, as Casks/oxishell.rb).
 # Install: brew install Ajinkyasp99/oxishell/oxishell   (or with --cask)
 # There is deliberately no formula named oxishell in the tap (the CLI-only one
 # is oxishell-cli), so the plain command installs this cask and the app.
 cask "oxishell" do
-  version "1.5.0"
-  sha256 "4ba423d330a755e78c76775215c28bb52010113d2576cc50a389e44e7542707b"
+  version "1.6.0"
+  sha256 "0b45e17e53dc43d9bd45835188c60e2501feb230fa098c408532a1bc37e254f1"
 
   url "https://github.com/Ajinkyasp99/oxishell/releases/download/v#{version}/oxishell_#{version}_macos_arm64.dmg"
   name "Oxishell"
